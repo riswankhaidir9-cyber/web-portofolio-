@@ -1,0 +1,283 @@
+```html
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riswan Khaidir — Content Creator & Multimedia Specialist</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons via CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Konfigurasi Kustom Tailwind untuk Palet Biru Pastel & Soft Blue -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        pastel: {
+                            50: '#F4F9FF',   // Background utama sangat terang
+                            100: '#E5F1FF',  // Biru pastel lembut untuk card/highlight
+                            200: '#CCE3FF',  // Border & aksen halus
+                            300: '#99C7FF',  // Soft blue sekunder
+                            400: '#5CA4FF',  // Soft blue interaktif
+                            500: '#2B82F6',  // Biru utama (CTA & ikon)
+                            600: '#1A65D6',  // Hover state
+                            900: '#0F294A',  // Teks gelap kontras tinggi (Navy lembut)
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(43, 130, 246, 0.08)',
+                        'card': '0 4px 20px -2px rgba(15, 41, 74, 0.04)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-pastel-50 text-slate-700 antialiased selection:bg-pastel-200 selection:text-pastel-900">
+
+    <!-- Notifikasi Toast (Pengganti alert untuk fitur salin kontak) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-pastel-900 text-white px-5 py-3 rounded-2xl shadow-lg flex items-center gap-3 text-sm font-medium">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-pastel-300"></i>
+            <span id="toast-message">Teks berhasil disalin!</span>
+        </div>
+    </div>
+
+    <!-- Navigasi Minimalis Sticky -->
+    <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-pastel-100">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="font-display font-bold text-lg tracking-tight text-pastel-900 flex items-center gap-2">
+                <span class="w-8 h-8 rounded-xl bg-pastel-100 text-pastel-600 flex items-center justify-center font-extrabold text-sm">RK</span>
+                <span>Riswan Khaidir</span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+                <a href="#tentang" class="hover:text-pastel-600 transition-colors">Ringkasan</a>
+                <a href="#pengalaman" class="hover:text-pastel-600 transition-colors">Pengalaman</a>
+                <a href="#keahlian" class="hover:text-pastel-600 transition-colors">Keahlian</a>
+                <a href="#pendidikan" class="hover:text-pastel-600 transition-colors">Pendidikan</a>
+            </nav>
+
+            <!-- CTA Kontak & Mobile Menu Button -->
+            <div class="flex items-center gap-3">
+                <a href="#kontak" class="px-4 py-2 rounded-xl bg-pastel-500 hover:bg-pastel-600 text-white text-sm font-medium transition-all shadow-sm">
+                    Hubungi Saya
+                </a>
+                <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2 rounded-xl text-slate-600 hover:bg-pastel-100 transition-colors">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-pastel-100 px-4 pt-2 pb-4 space-y-1">
+            <a href="#tentang" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-pastel-50 hover:text-pastel-600">Ringkasan Profesional</a>
+            <a href="#pengalaman" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-pastel-50 hover:text-pastel-600">Pengalaman Kerja</a>
+            <a href="#keahlian" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-pastel-50 hover:text-pastel-600">Keahlian & Tools</a>
+            <a href="#pendidikan" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-pastel-50 hover:text-pastel-600">Pendidikan</a>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-20">
+
+        <!-- 1. HERO SECTION -->
+        <section class="relative bg-white rounded-3xl p-6 sm:p-10 lg:p-12 border border-pastel-100 shadow-soft overflow-hidden">
+            <!-- Dekorasi Latar Soft Blue Abstrak -->
+            <div class="absolute -top-24 -right-24 w-72 h-72 bg-pastel-100 rounded-full blur-3xl opacity-70 pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-blue-50 rounded-full blur-3xl opacity-80 pointer-events-none"></div>
+
+            <div class="relative z-10 flex flex-col-reverse lg:flex-row items-center gap-8 lg:gap-12">
+                <!-- Kolom Kiri: Teks & Info Kontak -->
+                <div class="flex-1 text-center lg:text-left space-y-5">
+                    <!-- Tagline Badge -->
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pastel-100/80 border border-pastel-200 text-pastel-600 text-xs sm:text-sm font-semibold tracking-wide">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                        <span>A journey of Knowledge, Care &amp; Impact</span>
+                    </div>
+
+                    <div class="space-y-2">
+                        <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-pastel-900 tracking-tight">
+                            RISWAN KHAIDIR
+                        </h1>
+                        <p class="text-base sm:text-lg font-medium text-pastel-600">
+                            Content Creator • Multimedia &amp; Visual Storytelling
+                        </p>
+                    </div>
+
+                    <!-- Baris Informasi Kontak & Lokasi -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 pt-1 text-xs sm:text-sm text-slate-600">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-pastel-50 border border-pastel-100">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-pastel-500"></i>
+                            Bandar Lampung, Lampung
+                        </span>
+                        <button onclick="copyText('+62 878-8173-1677', 'Nomor WhatsApp berhasil disalin')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-pastel-50 hover:bg-pastel-100 border border-pastel-100 transition-colors cursor-pointer" title="Klik untuk menyalin nomor">
+                            <i data-lucide="phone" class="w-4 h-4 text-pastel-500"></i>
+                            +62 878-8173-1677
+                        </button>
+                        <button onclick="copyText('riswankhaidir9@gmail.com', 'Alamat email berhasil disalin')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-pastel-50 hover:bg-pastel-100 border border-pastel-100 transition-colors cursor-pointer" title="Klik untuk menyalin email">
+                            <i data-lucide="mail" class="w-4 h-4 text-pastel-500"></i>
+                            riswankhaidir9@gmail.com
+                        </button>
+                        <a href="https://instagram.com/rswn_khr" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-pastel-100/70 hover:bg-pastel-200/70 text-pastel-900 font-medium border border-pastel-200 transition-colors">
+                            <i data-lucide="at-sign" class="w-4 h-4 text-pastel-600"></i>
+                            rswn_khr
+                        </a>
+                    </div>
+
+                    <!-- Tombol Aksi -->
+                    <div class="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                        <a href="https://wa.me/6287881731677" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-2xl bg-pastel-500 hover:bg-pastel-600 text-white font-semibold text-sm shadow-sm transition-all flex items-center gap-2">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            Diskusi Kolaborasi
+                        </a>
+                        <a href="#pengalaman" class="px-6 py-3 rounded-2xl bg-white hover:bg-pastel-50 text-pastel-900 border border-pastel-200 font-semibold text-sm transition-all flex items-center gap-2">
+                            <span>Lihat Rekam Jejak</span>
+                            <i data-lucide="arrow-down-right" class="w-4 h-4 text-pastel-500"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Foto Profil -->
+                <div class="relative shrink-0">
+                    <div class="w-48 h-48 sm:w-56 sm:h-56 lg:w-64 lg:h-64 rounded-3xl p-2 bg-gradient-to-br from-pastel-200 via-pastel-100 to-white shadow-card border border-pastel-200">
+                        <img 
+                            src="172007.png" 
+                            onerror="this.onerror=null; this.src='https://placehold.co/400x400/E5F1FF/0F294A?text=Riswan+Khaidir';"
+                            alt="Foto Profil Riswan Khaidir" 
+                            class="w-full h-full object-cover object-top rounded-2xl"
+                        >
+                    </div>
+                    <!-- Floating Status Pill -->
+                    <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap bg-white px-3.5 py-1.5 rounded-full shadow-md border border-pastel-100 flex items-center gap-2 text-xs font-semibold text-pastel-900">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        Open for Creative Roles
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. RINGKASAN PROFESIONAL (PROFESSIONAL SUMMARY) -->
+        <section id="tentang" class="scroll-mt-24">
+            <div class="bg-white rounded-3xl p-6 sm:p-9 border border-pastel-100 shadow-card">
+                <div class="flex items-center gap-3 mb-5">
+                    <div class="w-10 h-10 rounded-2xl bg-pastel-100 text-pastel-600 flex items-center justify-center">
+                        <i data-lucide="user-check" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-display text-xl sm:text-2xl font-bold text-pastel-900">Ringkasan Profesional</h2>
+                        <p class="text-xs sm:text-sm text-slate-500">Professional Summary</p>
+                    </div>
+                </div>
+
+                <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                    Lulusan <strong class="font-semibold text-pastel-900">SMK Trisakti Jaya Bandar Lampung Jurusan Multimedia (2024)</strong> yang kreatif, komunikatif, dan berorientasi pada tren digital dengan fokus pada peran <strong class="font-semibold text-pastel-600">Content Creator</strong>. Memiliki kompetensi teknis dalam desain grafis, fotografi, serta penyuntingan foto dan video (<em>video &amp; photo editing</em>). Berpengalaman berinteraksi langsung dengan audiens dan pelanggan di industri pariwisata, <em>Food &amp; Beverage</em> (F&amp;B), serta ritel, yang membentuk pemahaman kuat mengenai perilaku audiens, <em>visual presentation</em>, dan penyampaian pesan yang menarik untuk meningkatkan <em>engagement</em> konten.
+                </p>
+
+                <!-- Highlight 3 Pilar Utama -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-7 pt-6 border-t border-pastel-100">
+                    <div class="p-4 rounded-2xl bg-pastel-50/80 border border-pastel-100">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-pastel-600 mb-1">Fokus Utama</p>
+                        <p class="font-display font-bold text-pastel-900 text-sm sm:text-base">Content Creation &amp; Editing</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-pastel-50/80 border border-pastel-100">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-pastel-600 mb-1">Kekuatan Audiens</p>
+                        <p class="font-display font-bold text-pastel-900 text-sm sm:text-base">Public Speaking &amp; Storytelling</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-pastel-50/80 border border-pastel-100">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-pastel-600 mb-1">Estetika Visual</p>
+                        <p class="font-display font-bold text-pastel-900 text-sm sm:text-base">Graphic Design &amp; Visual Display</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. PENGALAMAN KERJA & RELEVANSI KREATIF (EXPERIENCE) -->
+        <section id="pengalaman" class="scroll-mt-24 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 px-1">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-pastel-100 text-pastel-600 flex items-center justify-center">
+                        <i data-lucide="briefcase" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-display text-xl sm:text-2xl font-bold text-pastel-900">Pengalaman Kerja &amp; Relevansi Kreatif</h2>
+                        <p class="text-xs sm:text-sm text-slate-500">Experience &amp; Audience Engagement</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline / Cards Pengalaman -->
+            <div class="space-y-5">
+                <!-- Pengalaman 1: Tour Leader -->
+                <article class="bg-white rounded-3xl p-6 sm:p-8 border border-pastel-100 shadow-card hover:border-pastel-300 transition-colors">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                        <div>
+                            <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-pastel-600 bg-pastel-100/70 px-3 py-1 rounded-lg mb-2">
+                                <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+                                Industri Pariwisata
+                            </div>
+                            <h3 class="font-display text-lg sm:text-xl font-bold text-pastel-900">
+                                Tour Leader <span class="font-normal text-slate-500 text-base">| Agensi Travel &amp; Wisata</span>
+                            </h3>
+                        </div>
+                        <div class="text-xs sm:text-sm text-slate-500 font-medium flex items-center gap-1.5 bg-pastel-50 px-3 py-1.5 rounded-xl self-start sm:self-center">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-pastel-500"></i>
+                            Bandar Lampung, Indonesia
+                        </div>
+                    </div>
+                    <ul class="space-y-2.5 text-sm sm:text-base text-slate-600">
+                        <li class="flex items-start gap-3">
+                            <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-pastel-500 shrink-0"></span>
+                            <span>Meningkatkan pengalaman wisata dan antusiasme <strong>20–50 peserta</strong> per perjalanan dengan membawakan narasi destinasi secara komunikatif (<em>public speaking &amp; storytelling</em>) dan mengelola jadwal (<em>itinerary</em>) secara terstruktur.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-pastel-500 shrink-0"></span>
+                            <span>Menghasilkan <strong>dokumentasi visual momen perjalanan</strong> serta memastikan kelancaran operasional di lapangan melalui koordinasi yang responsif bersama tim internal dan pengelola destinasi.</span>
+                        </li>
+                    </ul>
+                </article>
+
+                <!-- Pengalaman 2: F&B Service -->
+                <article class="bg-white rounded-3xl p-6 sm:p-8 border border-pastel-100 shadow-card hover:border-pastel-300 transition-colors">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                        <div>
+                            <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-pastel-600 bg-pastel-100/70 px-3 py-1 rounded-lg mb-2">
+                                <i data-lucide="coffee" class="w-3.5 h-3.5"></i>
+                                Industri Food &amp; Beverage
+                            </div>
+                            <h3 class="font-display text-lg sm:text-xl font-bold text-pastel-900">
+                                Food &amp; Beverage (F&amp;B) Service <span class="font-normal text-slate-500 text-base">| Restoran &amp; Kafe</span>
+                            </h3>
+                        </div>
+                        <div class="text-xs sm:text-sm text-slate-500 font-medium flex items-center gap-1.5 bg-pastel-50 px-3 py-1.5 rounded-xl self-start sm:self-center">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-pastel-500"></i>
+                            Bandar Lampung, Indonesia
+                        </div>
+                    </div>
+                    <ul class="space-y-2.5 text-sm sm:text-base text-slate-600">
+                        <li class="flex items-start gap-3">
+                            <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-pastel-500 shrink-0"></span>
+                            <span>Mempertahankan daya tarik visual penyajian produk makanan dan minuman sesuai standar estetika merek (<em>brand standard</em>) untuk meningkatkan kepuasan pelanggan dan potensi ulasan positif di media sosial.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-pastel-500 shrink-0"></span>
+                            <span>Membangun komunikasi interpersonal yang ramah dan persuasif kepada puluhan pelanggan setiap hari guna memahami preferensi konsumen secara langsung.</span>
+                        </li>
+                    </ul>
+                </article>
+
+                <!-- Pengalaman 3: Store Associate -->
+                <article class="bg-white rounded-3xl p-6 sm:p-8 border border-pastel-100 shadow-card hover:border-pastel-300 transition-colors">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+  
