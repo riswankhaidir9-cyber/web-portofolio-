@@ -1,0 +1,293 @@
+```html
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riswan Khaidir | A Journey of Knowledge, Care & Impact</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Konfigurasi Palet Warna Biru Pastel & Soft Yellow -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        pastel: {
+                            bg: '#FAFDFE',         // Latar belakang putih sejuk terang
+                            surface: '#FFFFFF',    // Latar kartu bersih
+                            blue: '#D6EADF',       // Hijau-biru lembut opsional
+                            sky: '#D4E9F7',        // Biru pastel utama
+                            skyMid: '#A8D1EC',     // Biru pastel medium (border/aksen)
+                            skyDark: '#4A89B8',    // Biru kontras untuk teks & hover
+                            yellow: '#FFF3B0',     // Soft yellow utama
+                            yellowMid: '#FDE488',  // Soft yellow medium
+                            yellowDark: '#C98A2C', // Kuning keemasan untuk kontras teks
+                            text: '#242B35',       // Slate gelap lembut
+                            muted: '#5E6877'       // Abu-abu kebiruan untuk teks sekunder
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(168, 209, 236, 0.35)',
+                        'card': '0 4px 20px -2px rgba(36, 43, 53, 0.04)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Animasi melayang lembut untuk elemen dekoratif */
+        @keyframes floatSlow {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(12px, -14px) scale(1.03); }
+        }
+        @keyframes floatReverse {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-14px, 12px) scale(0.98); }
+        }
+        .animate-blob-1 { animation: floatSlow 9s ease-in-out infinite; }
+        .animate-blob-2 { animation: floatReverse 11s ease-in-out infinite; }
+
+        /* Stabilo pastel pada kata kunci Hero */
+        .highlight-yellow {
+            background: linear-gradient(120deg, #FFF3B0 0%, #FFF3B0 100%);
+            background-repeat: no-repeat;
+            background-size: 100% 38%;
+            background-position: 0 88%;
+        }
+        .highlight-blue {
+            background: linear-gradient(120deg, #D4E9F7 0%, #D4E9F7 100%);
+            background-repeat: no-repeat;
+            background-size: 100% 38%;
+            background-position: 0 88%;
+        }
+    </style>
+</head>
+<body class="bg-pastel-bg text-pastel-text antialiased selection:bg-pastel-sky selection:text-pastel-text overflow-x-hidden">
+
+    <!-- ==================== HEADER / NAVBAR ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-pastel-bg/85 backdrop-blur-md border-b border-pastel-skyMid/40">
+        <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+            <!-- Brand / Nama -->
+            <a href="#" class="font-serif text-2xl font-semibold tracking-tight text-pastel-text flex items-center gap-1.5">
+                Riswan<span class="text-pastel-skyDark">.</span>
+            </a>
+            
+            <!-- Navigasi Desktop -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-pastel-muted">
+                <a href="#tentang" class="hover:text-pastel-text transition-colors">Profil</a>
+                <a href="#filosofi" class="hover:text-pastel-text transition-colors">Filosofi</a>
+                <a href="#pengalaman" class="hover:text-pastel-text transition-colors">Pengalaman</a>
+                <a href="#keahlian" class="hover:text-pastel-text transition-colors">Keahlian</a>
+                <a href="#kontak" class="px-5 py-2.5 rounded-full bg-pastel-sky text-pastel-text font-semibold hover:bg-pastel-yellow transition-all duration-300 shadow-sm">
+                    Hubungi Saya
+                </a>
+            </nav>
+
+            <!-- Tombol Menu Mobile -->
+            <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-xl text-pastel-text hover:bg-pastel-sky/40 focus:outline-none transition-colors" aria-label="Menu">
+                <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+                <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-pastel-bg/95 backdrop-blur-lg border-b border-pastel-skyMid/40 px-6 py-5 space-y-4">
+            <a href="#tentang" class="block text-sm font-medium text-pastel-muted hover:text-pastel-text">Profil</a>
+            <a href="#filosofi" class="block text-sm font-medium text-pastel-muted hover:text-pastel-text">Filosofi</a>
+            <a href="#pengalaman" class="block text-sm font-medium text-pastel-muted hover:text-pastel-text">Pengalaman</a>
+            <a href="#keahlian" class="block text-sm font-medium text-pastel-muted hover:text-pastel-text">Keahlian</a>
+            <div class="pt-2">
+                <a href="#kontak" class="inline-block w-full text-center px-5 py-3 rounded-full bg-pastel-sky text-pastel-text text-sm font-semibold hover:bg-pastel-yellow transition-colors">
+                    Hubungi Saya
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== HERO SECTION ==================== -->
+        <section class="relative pt-36 pb-24 md:pt-48 md:pb-36 overflow-hidden">
+            <!-- Ornamen Cahaya Biru Pastel & Soft Yellow -->
+            <div class="absolute top-16 -left-16 w-80 h-80 bg-pastel-sky/70 rounded-full mix-blend-multiply filter blur-3xl opacity-85 animate-blob-1 -z-10"></div>
+            <div class="absolute bottom-8 -right-16 w-96 h-96 bg-pastel-yellow/80 rounded-full mix-blend-multiply filter blur-3xl opacity-85 animate-blob-2 -z-10"></div>
+
+            <div class="max-w-4xl mx-auto px-6 text-center">
+                <!-- Badge Identitas -->
+                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/90 border border-pastel-skyMid/60 shadow-card text-xs font-semibold tracking-wider uppercase text-pastel-text mb-8">
+                    <span class="w-2 h-2 rounded-full bg-pastel-skyDark animate-pulse"></span>
+                    Riswan Khaidir &bull; Multimedia &amp; Hospitality
+                </div>
+
+                <!-- Tagline Utama -->
+                <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-[64px] font-semibold leading-[1.15] text-pastel-text mb-7 tracking-tight">
+                    A journey of <span class="highlight-yellow px-1.5">Knowledge,</span><br class="hidden sm:inline" />
+                    <span class="italic text-pastel-skyDark">Care</span> &amp; <span class="highlight-blue px-1.5">Impact.</span>
+                </h1>
+
+                <!-- Deskripsi Singkat -->
+                <p class="text-base sm:text-lg text-pastel-muted max-w-2xl mx-auto leading-relaxed mb-10">
+                    Lulusan SMK Multimedia yang memadukan kreativitas visual, pelayanan pelanggan yang hangat, serta koordinasi lapangan yang disiplin untuk memberi kontribusi positif di setiap tim.
+                </p>
+
+                <!-- Call to Action -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#pengalaman" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-pastel-text text-white font-medium text-sm hover:bg-pastel-skyDark transition-all duration-300 shadow-soft">
+                        Lihat Pengalaman
+                    </a>
+                    <a href="#kontak" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-pastel-yellow/80 border border-pastel-yellowMid text-pastel-text font-semibold text-sm hover:bg-pastel-sky/70 hover:border-pastel-skyMid transition-all duration-300">
+                        Mari Terhubung
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PROFIL & PENDIDIKAN ==================== -->
+        <section id="tentang" class="py-20 md:py-28 bg-white/80 border-y border-pastel-skyMid/30">
+            <div class="max-w-5xl mx-auto px-6">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+                    <!-- Kartu Visual Profil -->
+                    <div class="md:col-span-5 flex justify-center">
+                        <div class="relative w-64 h-72 sm:w-72 sm:h-80 group">
+                            <div class="absolute inset-0 bg-pastel-yellow rounded-[2rem] transform rotate-6 group-hover:rotate-3 transition-transform duration-500"></div>
+                            <div class="absolute inset-0 bg-pastel-sky rounded-[2rem] transform -rotate-3 group-hover:-rotate-1 transition-transform duration-500"></div>
+                            <div class="relative w-full h-full bg-pastel-surface rounded-[2rem] overflow-hidden shadow-card border-2 border-white flex flex-col items-center justify-center p-6 text-center">
+                                <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-pastel-sky to-pastel-yellow flex items-center justify-center font-serif text-3xl font-bold text-pastel-text mb-4 shadow-sm">
+                                    RK
+                                </div>
+                                <h3 class="font-serif text-xl font-semibold text-pastel-text">Riswan Khaidir</h3>
+                                <p class="text-xs text-pastel-skyDark font-semibold mt-1">Teluk Betung, Bandar Lampung</p>
+                                <div class="mt-4 pt-4 border-t border-pastel-sky/50 w-full text-xs text-pastel-muted">
+                                    IG: <span class="font-semibold text-pastel-text">@rswn_khr</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Narasi Tentang Saya -->
+                    <div class="md:col-span-7 space-y-5">
+                        <div class="inline-block px-3 py-1 rounded-lg bg-pastel-sky/50 text-xs font-bold tracking-widest uppercase text-pastel-skyDark">
+                            Tentang Saya
+                        </div>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-pastel-text leading-snug">
+                            Disiplin, komunikatif, dan berorientasi pada pelayanan terbaik.
+                        </h2>
+                        <p class="text-pastel-muted leading-relaxed text-sm sm:text-base">
+                            Saya adalah lulusan <strong>SMK Trisakti Jaya Bandar Lampung</strong> (Jurusan Teknik Komputer &amp; Informatika / Multimedia, 2024) dengan pengalaman praktik langsung di bidang <em>Tour Leading</em>, <em>Food &amp; Beverage Service</em>, serta <em>Retail Store Associate</em>.
+                        </p>
+                        <p class="text-pastel-muted leading-relaxed text-sm sm:text-base">
+                            Terbiasa melayani pelanggan secara ramah dan responsif, mengelola stok maupun penataan produk, serta mendukung produksi konten kreatif seperti desain grafis, fotografi, dan editing video.
+                        </p>
+
+                        <!-- Ringkasan Info -->
+                        <div class="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-pastel-skyMid/30">
+                            <div class="p-4 rounded-2xl bg-pastel-yellow/40 border border-pastel-yellowMid/60">
+                                <p class="text-xs font-bold uppercase tracking-wider text-pastel-yellowDark">Pendidikan</p>
+                                <p class="font-serif text-lg font-semibold text-pastel-text mt-1">SMK Trisakti Jaya</p>
+                                <p class="text-xs text-pastel-muted">Kompetensi Multimedia &bull; Lulus 2024</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-pastel-sky/40 border border-pastel-skyMid/60">
+                                <p class="text-xs font-bold uppercase tracking-wider text-pastel-skyDark">Domisili</p>
+                                <p class="font-serif text-lg font-semibold text-pastel-text mt-1">Bandar Lampung</p>
+                                <p class="text-xs text-pastel-muted">Morotai, Teluk Betung</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== FILOSOFI (KNOWLEDGE, CARE & IMPACT) ==================== -->
+        <section id="filosofi" class="py-24">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <span class="text-xs font-bold tracking-widest uppercase text-pastel-yellowDark">Nilai Kerja</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-pastel-text mt-2 mb-3">
+                        Knowledge, Care &amp; Impact
+                    </h2>
+                    <p class="text-sm sm:text-base text-pastel-muted">
+                        Tiga prinsip yang selalu saya terapkan dalam belajar, melayani pelanggan, dan bekerja sama dalam tim.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Pillar 1: Knowledge -->
+                    <div class="p-8 rounded-3xl bg-pastel-yellow/45 border border-pastel-yellowMid/70 hover:-translate-y-1 transition-all duration-300 shadow-card">
+                        <div class="w-12 h-12 rounded-2xl bg-pastel-yellow flex items-center justify-center text-pastel-text mb-6 shadow-sm">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold text-pastel-text mb-3">Knowledge</h3>
+                        <p class="text-sm text-pastel-muted leading-relaxed">
+                            Memiliki kemauan tinggi untuk terus belajar, menguasai keterampilan teknis multimedia, serta memahami standar operasional kerja secara cepat.
+                        </p>
+                    </div>
+
+                    <!-- Pillar 2: Care -->
+                    <div class="p-8 rounded-3xl bg-pastel-sky/45 border border-pastel-skyMid/70 hover:-translate-y-1 transition-all duration-300 shadow-card">
+                        <div class="w-12 h-12 rounded-2xl bg-pastel-sky flex items-center justify-center text-pastel-text mb-6 shadow-sm">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold text-pastel-text mb-3">Care</h3>
+                        <p class="text-sm text-pastel-muted leading-relaxed">
+                            Memberikan pendampingan dan pelayanan yang ramah, sopan, serta teliti menjaga kualitas sajian, kebersihan area, dan keamanan produk.
+                        </p>
+                    </div>
+
+                    <!-- Pillar 3: Impact -->
+                    <div class="p-8 rounded-3xl bg-gradient-to-br from-pastel-sky/40 via-white to-pastel-yellow/50 border border-pastel-skyMid/60 hover:-translate-y-1 transition-all duration-300 shadow-card">
+                        <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-pastel-skyDark mb-6 shadow-sm border border-pastel-sky">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold text-pastel-text mb-3">Impact</h3>
+                        <p class="text-sm text-pastel-muted leading-relaxed">
+                            Menjaga kelancaran operasional lapangan dan kepuasan pelanggan melalui koordinasi tim yang sigap dan penuh tanggung jawab.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PENGALAMAN KERJA & MAGANG ==================== -->
+        <section id="pengalaman" class="py-24 bg-white/80 border-t border-pastel-skyMid/30">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4">
+                    <div>
+                        <span class="text-xs font-bold tracking-widest uppercase text-pastel-skyDark">Rekam Jejak</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-pastel-text mt-2">
+                            Pengalaman Kerja &amp; Lapangan
+                        </h2>
+                    </div>
+                    <p class="text-sm text-pastel-muted max-w-md">
+                        Pengalaman langsung dalam pelayanan publik, koordinasi perjalanan, hingga operasional ritel.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Pengalaman 1: Tour Leader -->
+                    <article class="rounded-3xl bg-pastel-bg border border-pastel-skyMid/70 p-8 flex flex-col justify-between hover:shadow-soft transition-all duration-300">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <span class="px-3.5 py-1 rounded-full bg-pastel-sky text-xs font-semibold text-pastel-text">Hospitality &amp; Travel</span>
+                                <span class="w-8 h-8 rounded-full bg-pastel-yellow/70 flex items-center justify-center text-xs font-bold text-pa
